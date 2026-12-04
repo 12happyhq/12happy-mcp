@@ -75,7 +75,7 @@ Add this to `.vscode/mcp.json`. VS Code asks for the key once and stores it secu
 | `get_monitor` | One monitor's settings and latest results per region |
 | `get_uptime_report` | Uptime % and p50/p95/p99 response time for any period or region |
 | `list_incidents` | Outages and slowdowns, with cause and confirming regions |
-| `list_alert_channels` | Email, Slack, Microsoft Teams, Discord, webhook, SMS and other channels, and their health |
+| `list_alert_channels` | Email, Slack, Microsoft Teams, Discord, PagerDuty, webhook, SMS and other channels, and their health |
 | `list_regions` | Where checks can run from |
 | `create_monitor` | Watch a URL, keyword, hostname (ping, DNS, SSL certificate) or TCP port, or a cron job by heartbeat: it returns the URL the job calls when it finishes |
 | `update_monitor` | Change target, interval, regions, keyword, timeout or slow threshold |
