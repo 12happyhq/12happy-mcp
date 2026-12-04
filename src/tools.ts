@@ -230,7 +230,7 @@ export function registerTools(server: McpServer, api: TwelveHappyClient, default
     {
       title: 'List alert channels',
       description:
-        'Where alerts can go (email, Slack, Microsoft Teams, Discord, webhook, SMS and so on), whether each one is verified and delivering, and how many monitors use it. Needed for set_monitor_alerts.',
+        'Where alerts can go (email, Slack, Microsoft Teams, Discord, PagerDuty, webhook, SMS and so on), whether each one is verified and delivering, and how many monitors use it. Needed for set_monitor_alerts.',
       inputSchema: { organization: orgParam },
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
