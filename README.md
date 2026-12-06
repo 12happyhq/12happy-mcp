@@ -6,12 +6,12 @@ Uptime monitoring you can talk to. This [Model Context Protocol](https://modelco
 
 - "Is anything down right now?"
 - "Watch https://api.example.com/health every minute and alert the #ops Slack channel."
-- "Why did the checkout monitor fail last night, and from which regions?"
+- "Why did the checkout monitor fail last night, and from which locations?"
 - "What was our uptime and p95 response time for the API last month?"
 - "Silence alerts for 20 minutes while I deploy."
 - "Tell me if the nightly backup stops running."
 
-12happy checks from the US, Europe and Israel, and opens an incident only when a quorum of regions agrees that something is down, so one flaky probe doesn't page you.
+12happy checks from New York, Amsterdam and Tel Aviv, and confirms every failure from a second location before it opens an incident, so one flaky network path doesn't page you.
 
 ## What you need
 
@@ -72,13 +72,13 @@ Add this to `.vscode/mcp.json`. VS Code asks for the key once and stores it secu
 |---|---|
 | `get_overview` | Monitors up, down, slow and paused; open incidents; uptime over N days |
 | `list_monitors` | All monitors, filterable by status or text |
-| `get_monitor` | One monitor's settings and latest results per region |
-| `get_uptime_report` | Uptime % and p50/p95/p99 response time for any period or region |
-| `list_incidents` | Outages and slowdowns, with cause and confirming regions |
+| `get_monitor` | One monitor's settings and latest results per location |
+| `get_uptime_report` | Uptime % and p50/p95/p99 response time for any period or location |
+| `list_incidents` | Outages and slowdowns, with cause and confirming locations |
 | `list_alert_channels` | Email, Slack, Microsoft Teams, Discord, PagerDuty, webhook, SMS and other channels, and their health |
-| `list_regions` | Where checks can run from |
+| `list_regions` | The locations checks can run from |
 | `create_monitor` | Watch a URL, keyword, hostname (ping, DNS, SSL certificate) or TCP port, or a cron job by heartbeat: it returns the URL the job calls when it finishes |
-| `update_monitor` | Change target, interval, regions, keyword, timeout or slow threshold |
+| `update_monitor` | Change target, interval, locations, keyword, timeout or slow threshold |
 | `pause_monitor` | Pause or resume, keeping history |
 | `check_now` | Run a check immediately |
 | `delete_monitor` | Delete a monitor and its history (assistants are told to confirm first) |
