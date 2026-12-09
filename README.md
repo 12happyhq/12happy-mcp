@@ -1,6 +1,6 @@
 # 12happy MCP server
 
-[![12happyhq/12happy-mcp MCP server](https://glama.ai/mcp/servers/12happyhq/12happy-mcp/badges/score.svg)](https://glama.ai/mcp/servers/12happyhq/12happy-mcp)
+[![12happyhq/12happy-mcp MCP server](https://glama.ai/mcp/servers/12happyhq/12happy-mcp/badges/score.svg)](https://glama.ai/mcp/servers/12happyhq/12happy-mcp) [![12happy MCP server on AI Agents Listing](https://aiagentslisting.com/12happy-mcp-server/badge.svg?claim=4f7347c3c369a5af4d2218b55ed67e67)](https://aiagentslisting.com/mcp/12happy-mcp-server)
 
 Uptime monitoring you can talk to. This [Model Context Protocol](https://modelcontextprotocol.io) server connects [12happy](https://www.12hpy.com/) to Claude, Cursor, VS Code and any other MCP client, so you can ask:
 
