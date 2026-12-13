@@ -1,5 +1,7 @@
 # 12happy MCP server
 
+<a href="https://www.producthunt.com/posts/12happy?utm_source=badge-featured&utm_medium=badge&ref=github-readme" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1359880&theme=light" alt="12happy - Featured on Product Hunt" width="250" height="54" /></a>
+
 [![12happyhq/12happy-mcp MCP server](https://glama.ai/mcp/servers/12happyhq/12happy-mcp/badges/score.svg)](https://glama.ai/mcp/servers/12happyhq/12happy-mcp) [![12happy MCP server on AI Agents Listing](https://aiagentslisting.com/12happy-mcp-server/badge.svg?claim=4f7347c3c369a5af4d2218b55ed67e67)](https://aiagentslisting.com/mcp/12happy-mcp-server)
 
 Uptime monitoring you can talk to. This [Model Context Protocol](https://modelcontextprotocol.io) server connects [12happy](https://www.12hpy.com/) to Claude, Cursor, VS Code and any other MCP client, so you can ask:
