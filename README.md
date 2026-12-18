@@ -13,7 +13,7 @@ Uptime monitoring you can talk to. This [Model Context Protocol](https://modelco
 - "Silence alerts for 20 minutes while I deploy."
 - "Tell me if the nightly backup stops running."
 
-12happy checks from New York, Amsterdam and Tel Aviv, and confirms every failure from a second location before it opens an incident, so one flaky network path doesn't page you.
+12happy checks from New York, Amsterdam and Tel Aviv, and by default confirms a failure from a second location before it opens an incident, so one flaky network path doesn't page you.
 
 ## What you need
 
