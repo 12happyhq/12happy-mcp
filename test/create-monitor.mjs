@@ -38,7 +38,7 @@ const client = new Client({ name: 'test', version: '1' });
 await client.connect(new StdioClientTransport({
   command: 'node',
   args: ['dist/index.js'],
-  env: { ...process.env, TWELVEHAPPY_API_KEY: 'mon_live_test', TWELVEHAPPY_API_URL: `http://127.0.0.1:${api.address().port}/v1` },
+  env: { ...process.env, TWELVEHAPPY_API_KEY: 'fake-key-for-tests', TWELVEHAPPY_API_URL: `http://127.0.0.1:${api.address().port}/v1` },
 }));
 const call = async (args) => {
   const res = await client.callTool({ name: 'create_monitor', arguments: args });
