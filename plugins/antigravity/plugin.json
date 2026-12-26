@@ -1,0 +1,11 @@
+{
+  "name": "12happy-check",
+  "displayName": "12happy website check",
+  "version": "1.0.0",
+  "description": "Check whether any website is up or down from several locations around the world. No account and no API key.",
+  "author": { "name": "12happy", "url": "https://www.12hpy.com" },
+  "homepage": "https://www.12hpy.com/mcp",
+  "repository": "https://github.com/12happyhq/12happy-mcp",
+  "license": "MIT",
+  "logo": "logo.png"
+}

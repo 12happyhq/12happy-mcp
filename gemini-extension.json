@@ -1,0 +1,10 @@
+{
+  "name": "12happy-check",
+  "version": "1.0.0",
+  "description": "Check whether any website is up or down from several locations around the world. No account and no API key.",
+  "mcpServers": {
+    "12happy": {
+      "httpUrl": "https://mcp.12hpy.com/v1?src=gemini"
+    }
+  }
+}
