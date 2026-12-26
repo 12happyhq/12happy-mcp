@@ -9,6 +9,12 @@
     "source": "github"
   },
   "version": "0.1.2",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.12hpy.com/v1"
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",
