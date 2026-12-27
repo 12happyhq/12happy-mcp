@@ -4,7 +4,76 @@
 
 [![12happyhq/12happy-mcp MCP server](https://glama.ai/mcp/servers/12happyhq/12happy-mcp/badges/score.svg)](https://glama.ai/mcp/servers/12happyhq/12happy-mcp) [![12happy MCP server on AI Agents Listing](https://aiagentslisting.com/12happy-mcp-server/badge.svg?claim=4f7347c3c369a5af4d2218b55ed67e67)](https://aiagentslisting.com/mcp/12happy-mcp-server)
 
-Uptime monitoring you can talk to. This [Model Context Protocol](https://modelcontextprotocol.io) server connects [12happy](https://www.12hpy.com/) to Claude, Cursor, VS Code and any other MCP client, so you can ask:
+Uptime monitoring you can talk to. There are two [Model Context Protocol](https://modelcontextprotocol.io) servers:
+
+- **[Check a site without an account](#check-a-site-without-an-account):** a hosted address you add to your assistant. No account and no API key.
+- **[Manage your monitors](#manage-your-monitors-with-an-api-key):** this package, which runs on your computer with an API key.
+
+## Check a site without an account
+
+Add this address as a custom MCP server (streamable HTTP):
+
+```
+https://mcp.12hpy.com/v1
+```
+
+It has one tool, `check_website`. Give it a public website address, and it answers whether the site is up or down from Amsterdam, New York and Tel Aviv, with the HTTP status, the response time and the days left on the SSL certificate, plus a link to start monitoring that site. It checks once, when you ask. It can't see or change your monitors.
+
+The answer for www.12hpy.com on 27 December 2026, 14:30 UTC, without the link:
+
+```
+www.12hpy.com is UP from all 3 locations.
+- Amsterdam: up, HTTP 200, 51 ms
+- New York: up, HTTP 200, 76 ms
+- Tel Aviv: up, HTTP 200, 200 ms
+SSL certificate: valid, 80 days left.
+```
+
+We keep the address and the result for two days: [privacy policy](https://www.12hpy.com/privacy).
+
+### Set it up
+
+These steps follow each app's own documentation, read on 27 December 2026.
+
+**ChatGPT** ([docs](https://developers.openai.com/plugins/deploy/connect-chatgpt)): on the web, open [Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**. Enter a name and the address, choose **No authentication**, accept the risk warning and select **Create as a plugin**. Install the plugin, start a new conversation, type `@` and select it. OpenAI's [help page](https://help.openai.com/en/articles/12584461) lists this for ChatGPT Business, Enterprise and Edu; on Business, only admins and owners can add one.
+
+**Claude on the web and Claude Desktop** ([docs](https://support.claude.com/en/articles/11175166)): on the [connectors page](https://claude.ai/customize/connectors), select **+ Add**, then **Add custom connector**. Enter the address, select **Continue**, check that **Sign-in method** says **No sign-in**, and select **Add**. In a conversation, turn it on under **+** > **Connectors**. Claude's Free plan allows one custom connector. On Team and Enterprise, an owner adds it first.
+
+**Claude Code** ([docs](https://code.claude.com/docs/en/mcp)):
+
+```bash
+claude mcp add --transport http 12happy-check https://mcp.12hpy.com/v1
+```
+
+**Cursor, now Grok Build** ([docs](https://cursor.com/docs/mcp)): add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
+
+```json
+{
+  "mcpServers": {
+    "12happy-check": {
+      "url": "https://mcp.12hpy.com/v1"
+    }
+  }
+}
+```
+
+**VS Code** ([docs](https://code.visualstudio.com/docs/agent-customization/mcp-servers)): with **Copilot** selected in the chat, run **Chat: Open Customizations** and select **MCP Servers**. Select **Add Server** (+) in the **User** group, then **HTTP**. Enter the address, `12happy-check` as the server ID, then **Global** > **Copilot Global**.
+
+**Antigravity** ([docs](https://antigravity.google/docs/mcp)):
+
+```bash
+agy mcp add --type http 12happy-check https://mcp.12hpy.com/v1
+```
+
+**Gemini CLI** ([docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md)), for company licenses and paid API keys:
+
+```bash
+gemini mcp add --transport http 12happy-check https://mcp.12hpy.com/v1
+```
+
+## Manage your monitors with an API key
+
+This package connects your [12happy](https://www.12hpy.com/) monitors to Claude, Cursor, VS Code and any other MCP client, so you can ask:
 
 - "Is anything down right now?"
 - "Watch https://api.example.com/health every minute and alert the #ops Slack channel."
@@ -15,21 +84,21 @@ Uptime monitoring you can talk to. This [Model Context Protocol](https://modelco
 
 12happy checks from New York, Amsterdam and Tel Aviv, and by default confirms a failure from a second location before it opens an incident, so one flaky network path doesn't page you.
 
-## What you need
+### What you need
 
 - A 12happy account. Every plan includes API access: one key on Free, as many as you need on Pro and Agency. [Start free](https://app.12hpy.com/).
 - An **API key**: in the [console](https://app.12hpy.com/), open **API keys** and choose **Create key**. Pick the scopes the assistant should have. A key with only the read scopes can't change anything.
 - Node.js 20 or later.
 
-## Install
+### Install
 
-### Claude Code
+#### Claude Code
 
 ```bash
 claude mcp add 12happy -e TWELVEHAPPY_API_KEY=mon_live_... -- npx -y 12happy-mcp
 ```
 
-### Claude Desktop
+#### Claude Desktop
 
 Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config), then restart Claude:
 
@@ -45,11 +114,11 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
 }
 ```
 
-### Cursor
+#### Cursor
 
 Add the same block to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project.
 
-### VS Code
+#### VS Code
 
 Add this to `.vscode/mcp.json`. VS Code asks for the key once and stores it securely:
 
@@ -68,7 +137,7 @@ Add this to `.vscode/mcp.json`. VS Code asks for the key once and stores it secu
 }
 ```
 
-## Tools
+### Tools
 
 | Tool | What it does |
 |---|---|
@@ -90,7 +159,7 @@ Add this to `.vscode/mcp.json`. VS Code asks for the key once and stores it secu
 
 Read-only tools are marked as such, and `delete_monitor` is marked destructive, so clients that ask before risky actions will ask.
 
-## Settings
+### Settings
 
 | Variable | |
 |---|---|
@@ -98,7 +167,7 @@ Read-only tools are marked as such, and `delete_monitor` is marked destructive, 
 | `TWELVEHAPPY_ORG` | Optional. Agencies and resellers: the client organization to act on by default. Every tool also takes an `organization` argument. |
 | `TWELVEHAPPY_API_URL` | Optional. Defaults to `https://be.12hpy.com/v1`. |
 
-## Security
+### Security
 
 - The key is sent only to the 12happy API, as a bearer token, and is never logged.
 - Scopes are enforced by the API: a key without `monitors:write` gets a clear "missing scope" error rather than a change.

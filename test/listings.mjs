@@ -30,5 +30,7 @@ for (const path of ['plugins/claude-code/.claude-plugin/plugin.json', 'plugins/c
 }
 for (const logo of ['plugins/cursor/logo.png', 'plugins/antigravity/logo.png']) assert.ok(existsSync(new URL(`../${logo}`, import.meta.url)), logo);
 
-assert.deepEqual(json('server.json').remotes, [{ type: 'streamable-http', url: HOST }]);
+// Two records in the MCP Registry: the package manages monitors, the hosted server only checks a site.
+assert.equal(json('server.json').remotes, undefined, 'the package record must not name the hosted server');
+assert.deepEqual(json('server-check.json').remotes, [{ type: 'streamable-http', url: HOST }]);
 console.log('listings: ok');

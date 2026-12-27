@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.12happyhq/12happy-check",
+  "title": "12happy website check",
+  "description": "Check if a website is up from three locations: status code, response time, certificate days left.",
+  "websiteUrl": "https://www.12hpy.com/mcp",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.12hpy.com/v1"
+    }
+  ]
+}
