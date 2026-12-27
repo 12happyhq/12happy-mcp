@@ -1,0 +1,36 @@
+# Publishes one record to the MCP Registry, by hand only (Actions, Run workflow).
+# It signs in with GitHub's own short-lived token, so no key is stored anywhere.
+name: Publish to the MCP Registry
+on:
+  workflow_dispatch:
+    inputs:
+      record:
+        description: Which record to publish
+        type: choice
+        required: true
+        options: [server-check.json, server.json]
+permissions: {}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RECORD: ${{ inputs.record }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Get mcp-publisher 1.8.45
+        run: |
+          curl -fsSL -o p.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.45/mcp-publisher_linux_amd64.tar.gz
+          echo "bc5788bfe84a5766eaed844a17116c12dc4ea1e90d840fa2fa723f7561d05a83  p.tgz" | sha256sum -c -
+          tar -xzf p.tgz mcp-publisher
+      - name: Validate
+        run: ./mcp-publisher validate "$RECORD"
+      - name: Sign in with GitHub
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        run: ./mcp-publisher publish "$RECORD"
