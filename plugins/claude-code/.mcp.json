@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "12happy": {
+      "type": "http",
+      "url": "https://mcp.12hpy.com/v1?src=claude"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "12happy",
+  "owner": { "name": "12happy", "url": "https://www.12hpy.com" },
+  "plugins": [
+    {
+      "name": "12happy-check",
+      "source": "./plugins/claude-code",
+      "description": "Check whether any website is up or down from several locations around the world. No account and no API key."
+    }
+  ]
+}
