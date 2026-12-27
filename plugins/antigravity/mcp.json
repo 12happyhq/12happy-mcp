@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "12happy": {
-      "type": "streamable-http",
-      "url": "https://mcp.12hpy.com/v1?src=gemini"
-    }
-  }
-}
