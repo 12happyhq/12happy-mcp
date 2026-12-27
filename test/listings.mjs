@@ -9,7 +9,7 @@ const HOST = 'https://mcp.12hpy.com/v1';
 const remote = (path, pick, src) => {
   const server = pick(json(path));
   assert.ok(server, `${path} names no server`);
-  assert.equal(server.url ?? server.httpUrl, `${HOST}?src=${src}`, path);
+  assert.equal(server.url ?? server.serverUrl ?? server.httpUrl, `${HOST}?src=${src}`, path);
   assert.ok(!JSON.stringify(server).match(/key|token|authorization|header/i), `${path} must carry no credential`);
   return server;
 };
@@ -17,7 +17,9 @@ const remote = (path, pick, src) => {
 assert.equal(remote('gemini-extension.json', (j) => j.mcpServers['12happy'], 'gemini').httpUrl, `${HOST}?src=gemini`);
 assert.equal(remote('plugins/claude-code/.mcp.json', (j) => j.mcpServers['12happy'], 'claude').type, 'http');
 remote('plugins/cursor/mcp.json', (j) => j.mcpServers['12happy'], 'cursor');
-assert.equal(remote('plugins/antigravity/mcp.json', (j) => j.mcpServers['12happy'], 'gemini').type, 'streamable-http');
+// Antigravity reads mcp_config.json; mcp.json is read only when plugin.json declares an agent-plugins.org $schema, which ours does not.
+remote('plugins/antigravity/mcp_config.json', (j) => j.mcpServers['12happy'], 'gemini');
+assert.ok(!existsSync(new URL('../plugins/antigravity/mcp.json', import.meta.url)), 'plugins/antigravity/mcp.json is never loaded: the file is mcp_config.json');
 
 const market = json('.claude-plugin/marketplace.json');
 for (const plugin of market.plugins) assert.ok(existsSync(new URL(`../${plugin.source}/.claude-plugin/plugin.json`, import.meta.url)), `${plugin.source} has no plugin.json`);
