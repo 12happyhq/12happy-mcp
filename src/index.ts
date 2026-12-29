@@ -24,8 +24,8 @@ const server = new McpServer(
   { name: '12happy', title: '12happy uptime monitoring', version: VERSION, websiteUrl: 'https://www.12hpy.com/mcp' },
   {
     instructions:
-      '12happy checks websites, APIs, servers, DNS and SSL certificates from several regions and opens an incident only when ' +
-      'a quorum of regions agrees. Use get_overview for "is anything down?", list_monitors to find ids, get_monitor to explain ' +
+      '12happy checks websites, APIs, servers, DNS and SSL certificates from several locations. By default, an incident ' +
+      'opens after a second location confirms the failure. Use get_overview for "is anything down?", list_monitors to find ids, get_monitor to explain ' +
       'a failure, and get_uptime_report for SLA and speed questions. Before deleting a monitor, confirm with the user; pausing ' +
       'keeps its history.',
   },

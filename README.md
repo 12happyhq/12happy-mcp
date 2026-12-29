@@ -45,7 +45,7 @@ These steps follow each app's own documentation, read on 27 December 2026.
 claude mcp add --transport http 12happy-check https://mcp.12hpy.com/v1
 ```
 
-**Cursor, now Grok Build** ([docs](https://cursor.com/docs/mcp)): add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
+**Grok Build (formerly Cursor)** ([docs](https://cursor.com/docs/mcp)): add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
 
 ```json
 {
@@ -73,7 +73,7 @@ gemini mcp add --transport http 12happy-check https://mcp.12hpy.com/v1
 
 ## Manage your monitors with an API key
 
-This package connects your [12happy](https://www.12hpy.com/) monitors to Claude, Cursor, VS Code and any other MCP client, so you can ask:
+This package connects your [12happy](https://www.12hpy.com/) monitors to Claude, Grok Build (formerly Cursor), VS Code and any other MCP client, so you can ask:
 
 - "Is anything down right now?"
 - "Watch https://api.example.com/health every minute and alert the #ops Slack channel."
@@ -114,7 +114,7 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
 }
 ```
 
-#### Cursor
+#### Grok Build (formerly Cursor)
 
 Add the same block to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project.
 
