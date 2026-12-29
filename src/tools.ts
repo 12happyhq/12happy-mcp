@@ -114,7 +114,7 @@ export function registerTools(server: McpServer, api: TwelveHappyClient, default
     {
       title: 'Get a monitor',
       description:
-        "One monitor's full settings and its most recent check results from each region, including status codes, errors and response times. Use it to explain why a monitor is down.",
+        "One monitor's full settings and its most recent check results from each location, including status codes, errors and response times. Use it to explain why a monitor is down.",
       inputSchema: {
         monitor_id: z.string().describe('The monitor id, from list_monitors.'),
         results: z.number().int().min(0).max(100).optional().describe('How many recent results to include (default 10).'),
@@ -150,13 +150,13 @@ export function registerTools(server: McpServer, api: TwelveHappyClient, default
     {
       title: 'Uptime and response time report',
       description:
-        "A monitor's uptime percentage and response times (p50, p95, p99) over a period, in hourly or daily buckets, overall or for one region. Use it for SLA questions and \"was it slow yesterday?\".",
+        "A monitor's uptime percentage and response times (p50, p95, p99) over a period, in hourly or daily buckets, overall or for one location. Use it for SLA questions and \"was it slow yesterday?\".",
       inputSchema: {
         monitor_id: z.string().describe('The monitor id, from list_monitors.'),
         days: z.number().int().min(1).max(365).optional().describe('Look back this many days (default 7). Ignored when from is given.'),
         from: z.string().optional().describe('Start, ISO 8601 (e.g. 2026-11-01T00:00:00Z).'),
         to: z.string().optional().describe('End, ISO 8601. Defaults to now.'),
-        region: z.string().optional().describe('One region code from list_regions, e.g. ams, nyc or tlv. Leave out for all regions.'),
+        region: z.string().optional().describe('One location code from list_regions, e.g. ams, nyc or tlv. Leave out for all locations.'),
         include_buckets: z.boolean().optional().describe('Include the per-hour or per-day series, not just the totals (default false).'),
       },
       annotations: { readOnlyHint: true, openWorldHint: true },
@@ -185,7 +185,7 @@ export function registerTools(server: McpServer, api: TwelveHappyClient, default
     {
       title: 'List incidents',
       description:
-        'Outages and slowdowns, newest first: which monitor, why, which regions confirmed it, when it opened and closed, and whether someone acknowledged it.',
+        'Outages and slowdowns, newest first: which monitor, why, which locations confirmed it, when it opened and closed, and whether someone acknowledged it.',
       inputSchema: {
         open_only: z.boolean().optional().describe('Only incidents that are still open.'),
         monitor_id: z.string().optional().describe('Only incidents for this monitor.'),
@@ -251,8 +251,8 @@ export function registerTools(server: McpServer, api: TwelveHappyClient, default
   server.registerTool(
     'list_regions',
     {
-      title: 'List check regions',
-      description: 'The regions monitors can be checked from, with their codes, for create_monitor and get_uptime_report.',
+      title: 'List check locations',
+      description: 'The locations monitors can be checked from, with their codes, for create_monitor and get_uptime_report.',
       inputSchema: {},
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
@@ -296,7 +296,7 @@ export function registerTools(server: McpServer, api: TwelveHappyClient, default
         regions: z
           .array(z.string())
           .optional()
-          .describe('Region codes from list_regions. Leave out for the default set. Not for heartbeat, which is called rather than checked.'),
+          .describe('Location codes from list_regions. Leave out for the default set. Not for heartbeat, which is called rather than checked.'),
         expected_status_codes: z.array(z.number().int()).optional().describe('HTTP codes that count as up (default [200]).'),
         alert_channel_ids: z
           .array(z.string())
@@ -381,13 +381,13 @@ export function registerTools(server: McpServer, api: TwelveHappyClient, default
     'update_monitor',
     {
       title: 'Update a monitor',
-      description: "Change a monitor's name, target, interval, regions, keyword, expected status codes or slow threshold. Only the fields given change.",
+      description: "Change a monitor's name, target, interval, locations, keyword, expected status codes or slow threshold. Only the fields given change.",
       inputSchema: {
         monitor_id: z.string().describe('The monitor id, from list_monitors.'),
         name: z.string().optional(),
         target: z.string().optional(),
         interval_seconds: z.number().int().min(10).max(86400).optional(),
-        regions: z.array(z.string()).optional().describe('Region codes from list_regions.'),
+        regions: z.array(z.string()).optional().describe('Location codes from list_regions.'),
         keyword: z.string().optional().describe('For keyword checks.'),
         expected_status_codes: z.array(z.number().int()).optional(),
         timeout_ms: z.number().int().min(1000).max(120000).optional(),

@@ -1,8 +1,8 @@
 {
   "name": "12happy-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "mcpName": "io.github.12happyhq/12happy-mcp",
-  "description": "MCP server for 12happy uptime monitoring: create monitors, read uptime and incidents, and open maintenance windows from Claude, Cursor or any MCP client.",
+  "description": "MCP server for 12happy uptime monitoring: create monitors, read uptime and incidents, and open maintenance windows from Claude, Grok Build (formerly Cursor) or any MCP client.",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -40,7 +40,7 @@
     "build": "tsc && chmod +x dist/index.js",
     "dev": "tsc --watch",
     "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
-    "test": "npm run build && node test/create-monitor.mjs && node test/listings.mjs",
+    "test": "npm run build && node test/create-monitor.mjs && node test/wording.mjs && node test/listings.mjs",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
