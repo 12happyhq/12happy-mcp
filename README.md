@@ -86,7 +86,7 @@ This package connects your [12happy](https://www.12hpy.com/) monitors to Claude,
 
 ### What you need
 
-- A 12happy account. Every plan includes API access: one key on Free, as many as you need on Pro and Agency. [Start free](https://app.12hpy.com/).
+- A 12happy account. Every plan includes API access: one key on the [Free plan](https://www.12hpy.com/free-uptime-monitoring), as many as you need on Pro and Agency. [Start free](https://app.12hpy.com/).
 - An **API key**: in the [console](https://app.12hpy.com/), open **API keys** and choose **Create key**. Pick the scopes the assistant should have. A key with only the read scopes can't change anything.
 - Node.js 20 or later.
 
